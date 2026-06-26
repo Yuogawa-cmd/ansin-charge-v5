@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安心チャージ V5 (AnshinCharge V5) - 究極のパーソナル充電アシスタント</title>
+    <meta name="description" content="VPCを基に設計された究極のバッテリー管理アプリ第5世代。充電ジャーナル・外出プロファイル管理・充電習慣スコアカード・消費予測・チェックリスト・安全診断・ルートナビを搭載。">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- CSS -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body class="dark-theme">
+    <!-- Background Glow Effects -->
+    <div class="bg-glow bg-glow-purple"></div>
+    <div class="bg-glow bg-glow-emerald"></div>
+    <div class="bg-glow bg-glow-blue"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- ========== HEADER ========== -->
+    <header class="app-header">
+        <div class="container header-container">
+            <div class="logo-area" id="header-logo">
+                <div class="logo-icon-wrapper">
+                    <i data-lucide="zap" class="logo-icon"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Anshin<span>Charge V5</span></h1>
+                    <p class="tagline">安心チャージ バージョン5 — 究極版</p>
+                </div>
+            </div>
+
+            <!-- Today's Profile Badge -->
+            <div class="profile-badge-header" id="profile-badge-header">
+                <i data-lucide="map-pin"></i>
+                <span id="header-profile-text">プロファイル未選択</span>
+                <span class="profile-badge-pill" id="header-profile-pill">-</span>
+            </div>
+
+            <!-- Settings -->
+            <div class="header-settings">
+                <button id="theme-toggle-btn" class="btn-setting" title="テーマ切替">
+                    <i data-lucide="sun" id="theme-icon"></i>
+                    <span class="btn-text">Light</span>
+                </button>
+                <button id="toggle-sound-btn" class="btn-setting" title="効果音ON/OFF">
+                    <i data-lucide="volume-2" id="sound-icon"></i>
+                    <span>Sound ON</span>
+                </button>
+                <button id="toggle-bgm-btn" class="btn-setting muted" title="BGM ON/OFF">
+                    <i data-lucide="music" id="bgm-icon"></i>
+                    <span>BGM OFF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== TAB NAVIGATION ========== -->
+    <div class="tab-navigation-container">
+        <div class="container">
+            <div class="tab-navigation">
+                <button class="tab-btn active" data-tab="tab-dashboard">
+                    <i data-lucide="layout-dashboard"></i> ダッシュボード
+                </button>
+                <button class="tab-btn" data-tab="tab-predict">
+                    <i data-lucide="trending-up"></i> 消費予測＆省エネ
+                </button>
+                <button class="tab-btn" data-tab="tab-timeline">
+                    <i data-lucide="calendar-clock"></i> スケジュール＆コスト
+                </button>
+                <button class="tab-btn" data-tab="tab-checklist">
+                    <i data-lucide="clipboard-check"></i> チェック＆診断
+                </button>
+                <button class="tab-btn" data-tab="tab-map">
+                    <i data-lucide="navigation"></i> ナビマップ
+                </button>
+                <button class="tab-btn tab-btn-new" data-tab="tab-journal">
+                    <i data-lucide="book-open"></i> ジャーナル <span class="new-badge">NEW</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <main class="app-main container">
+
+        <!-- ==========================================
+             TAB 1: DASHBOARD
+             ========================================== -->
+        <div id="tab-dashboard" class="tab-content active">
+
+            <!-- Hero Section -->
+            <section class="hero-section text-center">
+                <div class="badge"><span class="pulse"></span>AnshinCharge V5 Engine Active</div>
+                <h2 class="hero-title">「充電不安」をゼロにする、<br>パーソナル充電AIアシスタント。</h2>
+                <p class="hero-desc">
+                    VPC理論×充電ジャーナル×外出プロファイルで、<br>
+                    あなただけの充電習慣を構築します。
+                </p>
+                <!-- Quick Profile Selector -->
+                <div class="quick-profile-strip" id="quick-profile-strip">
+                    <span class="qp-label"><i data-lucide="zap"></i> 今日の外出プロファイル:</span>
+                    <div class="qp-buttons" id="qp-buttons">
+                        <button class="qp-btn active" data-profile="commute">🏢 通勤</button>
+                        <button class="qp-btn" data-profile="outing">🛍️ お出かけ</button>
+                        <button class="qp-btn" data-profile="travel">✈️ 旅行</button>
+                        <button class="qp-btn" data-profile="date">💝 デート</button>
+                        <button class="qp-btn" data-profile="stay">🏠 自宅</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VPC Board -->
+            <div class="section-header text-center">
+                <span class="section-tag">Value Proposition Canvas</span>
+                <h3 class="section-title">アプリの設計図 (VPC)</h3>
+                <p class="section-desc">カードをクリックすると課題と対策のつながりをハイライト表示します。</p>
+                <button class="btn btn-sm btn-outline" id="vpc-fullscreen-btn">
+                    <i data-lucide="maximize-2"></i> フルスクリーンで表示
+                </button>
+            </div>
+
+            <div class="vpc-grid" id="vpc-grid">
+                <!-- Customer Profile (🟦 BLUE) -->
+                <div class="vpc-panel profile-panel">
+                    <div class="panel-header">
+                        <i data-lucide="user" class="panel-icon"></i>
+                        <h4>🟦 Customer Profile <span class="sub-title">(あなたの課題)</span></h4>
+                    </div>
+                    <div class="vpc-cards-container">
+                        <div class="vpc-card-group">
+                            <h5 class="group-title"><i data-lucide="target"></i> Jobs <span class="group-desc">やりたいこと</span></h5>
+                            <div class="vpc-card card-blue" id="vpc-jobs-1" data-target="vpc-products-1,vpc-products-2">
+                                <h6>外出先でスマホを問題なく使いたい</h6>
+                                <p class="card-hint">連絡・決済・地図をいつでも利用可能に。</p>
+                            </div>
+                            <div class="vpc-card card-blue" id="vpc-jobs-2" data-target="vpc-products-1,vpc-products-3">
+                                <h6>バッテリー残量を気にせず1日過ごしたい</h6>
+                                <p class="card-hint">残量表示ばかり気にするストレスから解放。</p>
+                            </div>
+                        </div>
+                        <div class="vpc-card-group">
+                            <h5 class="group-title"><i data-lucide="frown"></i> Pains <span class="group-desc">困っていること</span></h5>
+                            <div class="vpc-card card-blue" id="vpc-pains-1" data-target="vpc-relievers-1">
+                                <h6>充電し忘れて外出中に電池が減る不安がある</h6>
+                                <p class="card-hint">前日の充電し忘れにより徐々に減る電池の恐怖。</p>
+                            </div>
+                            <div class="vpc-card card-blue" id="vpc-pains-2" data-target="vpc-products-2,vpc-products-3">
+                                <h6>モバイルバッテリーを持っていない日ほど長時間外出になる</h6>
+                                <p class="card-hint">「今日は大丈夫」という油断が引き起こすピンチ。</p>
+                            </div>
+                            <div class="vpc-card card-blue" id="vpc-pains-3" data-target="vpc-relievers-2,vpc-creators-2">
+                                <h6>電池切れで連絡・地図・決済が使えなくなる</h6>
+                                <p class="card-hint">デジタル難民化の最大リスク。</p>
+                            </div>
+                        </div>
+                        <div class="vpc-card-group">
+                            <h5 class="group-title"><i data-lucide="smile"></i> Gains <span class="group-desc">得たい未来</span></h5>
+                            <div class="vpc-card card-blue" id="vpc-gains-1" data-target="vpc-relievers-1">
+                                <h6>充電忘れを防ぎたい</h6>
+                                <p class="card-hint">適切なタイミングでの通知で充電し忘れをゼロに。</p>
+                            </div>
+                            <div class="vpc-card card-blue" id="vpc-gains-2" data-target="vpc-creators-2">
+                                <h6>もし忘れても安心できる仕組みが欲しい</h6>
+                                <p class="card-hint">忘れたときの代替案（レンタルスポット等）の把握。</p>
+                            </div>
+                            <div class="vpc-card card-blue" id="vpc-gains-3" data-target="vpc-creators-1">
+                                <h6>バッテリー残量を気にせず行動したい</h6>
+                                <p class="card-hint">1日中電池の心配のない自由な活動。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Value Map (🟧 ORANGE) -->
+                <div class="vpc-panel map-panel">
+                    <div class="panel-header">
+                        <i data-lucide="gift" class="panel-icon"></i>
+                        <h4>🟧 Value Map <span class="sub-title">(アプリの提供価値)</span></h4>
+                    </div>
+                    <div class="vpc-cards-container">
+                        <div class="vpc-card-group">
+                            <h5 class="group-title"><i data-lucide="box"></i> Products &amp; Services <span class="group-desc">提供する機能</span></h5>
+                            <div class="vpc-card card-orange" id="vpc-products-1" data-target="vpc-jobs-1,vpc-jobs-2">
+                                <h6>充電リマインダーアプリ</h6>
+                                <p class="card-hint">スマートな通知で充電忘れを完全防止。</p>
+                            </div>
+                            <div class="vpc-card card-orange" id="vpc-products-2" data-target="vpc-jobs-1,vpc-pains-2">
+                                <h6>小型モバイルバッテリー推奨</h6>
+                                <p class="card-hint">マップ連動レンタル支援。</p>
+                            </div>
+                            <div class="vpc-card card-orange" id="vpc-products-3" data-target="vpc-jobs-2,vpc-pains-2">
+                                <h6>外出前チェックリスト機能</h6>
+                                <p class="card-hint">予定に合わせた持ち物と充電を一気点検。</p>
+                            </div>
+                        </div>
+                        <div class="vpc-card-group">
+                            <h5 class="group-title"><i data-lucide="sparkles"></i> Pain Relievers <span class="group-desc">悩みの解消</span></h5>
+                            <div class="vpc-card card-orange" id="vpc-relievers-1" data-target="vpc-pains-1,vpc-gains-1">
+                                <h6>就寝前や外出前に通知して充電忘れを防ぐ</h6>
+                                <p class="card-hint">生活習慣に合わせたスマートリマインダー。</p>
+                            </div>
+                            <div class="vpc-card card-orange" id="vpc-relievers-2" data-target="vpc-pains-3">
+                                <h6>バッテリー残量が少ないと自動通知する</h6>
+                                <p class="card-hint">残量低下を検知し切れる前にアラート送信。</p>
+                            </div>
+                        </div>
+                        <div class="vpc-card-group">
+                            <h5 class="group-title"><i data-lucide="trending-up"></i> Gain Creators <span class="group-desc">価値の創出</span></h5>
+                            <div class="vpc-card card-orange" id="vpc-creators-1" data-target="vpc-gains-3">
+                                <h6>「充電済み」という安心感を提供</h6>
+                                <p class="card-hint">チェック完了後の視覚・聴覚フィードバック。</p>
+                            </div>
+                            <div class="vpc-card card-orange" id="vpc-creators-2" data-target="vpc-pains-3,vpc-gains-2">
+                                <h6>長時間外出でもスマホ利用を継続できる</h6>
+                                <p class="card-hint">消費予測・省エネ・レスキューマップで万全サポート。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VPC Fullscreen Modal -->
+            <div class="fullscreen-overlay" id="vpc-fullscreen-overlay">
+                <div class="fullscreen-modal">
+                    <button class="fullscreen-close" id="vpc-fullscreen-close"><i data-lucide="x"></i></button>
+                    <div class="fullscreen-content" id="vpc-fullscreen-content"></div>
+                </div>
+            </div>
+
+            <!-- Battery Monitor -->
+            <div class="section-header text-center" style="margin-top: 4rem;">
+                <span class="section-tag">Battery Status</span>
+                <h3 class="section-title">バッテリーモニター</h3>
+            </div>
+            <div class="monitor-grid">
+                <!-- Battery Visual -->
+                <div class="glass-panel battery-panel text-center">
+                    <div class="battery-outer">
+                        <div class="battery-inner" id="battery-level-bar">
+                            <div class="battery-liquid" id="battery-liquid"></div>
+                        </div>
+                        <div class="battery-cap"></div>
+                        <div class="battery-percentage" id="battery-percentage-text">--%</div>
+                        <div class="battery-charging-indicator" id="battery-charging-icon">
+                            <i data-lucide="zap"></i> 充電中
+                        </div>
+                    </div>
+                    <div class="battery-status-text" id="battery-status-desc">デバイスのバッテリー状態を取得中...</div>
+                    <div class="simulator-controls">
+                        <div class="simulator-header">
+                            <span><i data-lucide="sliders"></i> 残量シミュレーター</span>
+                            <span class="badge badge-purple" id="sim-badge">リアルタイム</span>
+                        </div>
+                        <input type="range" id="battery-slider" min="0" max="100" value="100" class="custom-slider">
+                        <div class="slider-labels">
+                            <span>0%</span><span>50%</span><span>100%</span>
+                        </div>
+                        <button id="toggle-sim-btn" class="btn btn-sm btn-outline">
+                            <i data-lucide="play"></i> シミュレータモードに切替
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Reminder Settings -->
+                <div class="glass-panel reminder-panel">
+                    <h4><i data-lucide="bell"></i> リマインダー設定</h4>
+                    <p class="panel-intro-text">就寝前や外出前に通知を受け取り、充電忘れを防ぎます。</p>
+                    <div class="setting-list">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <span class="setting-title"><i data-lucide="moon" class="text-purple"></i> 就寝前リマインダー</span>
+                                <p class="setting-desc">就寝時刻の前に充電器接続のアラートを通知</p>
+                            </div>
+                            <label class="switch"><input type="checkbox" id="reminder-bedtime" checked><span class="slider round"></span></label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <span class="setting-title"><i data-lucide="home" class="text-emerald"></i> 外出前リマインダー</span>
+                                <p class="setting-desc">お出かけ予定時間の前に持ち物点検アラートを通知</p>
+                            </div>
+                            <label class="switch"><input type="checkbox" id="reminder-morning" checked><span class="slider round"></span></label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <span class="setting-title"><i data-lucide="alert-triangle" class="text-danger"></i> バッテリー低下アラート</span>
+                                <p class="setting-desc">残量が 20% 以下になったら直ちに通知</p>
+                            </div>
+                            <label class="switch"><input type="checkbox" id="reminder-low" checked><span class="slider round"></span></label>
+                        </div>
+                    </div>
+                    <div class="notification-test-area">
+                        <h5>ブラウザ通知テスト</h5>
+                        <div class="btn-group">
+                            <button id="btn-request-permission" class="btn btn-sm btn-outline">
+                                <i data-lucide="shield-alert"></i> 通知を許可する
+                            </button>
+                            <button id="btn-trigger-notification" class="btn btn-sm btn-primary">
+                                <i data-lucide="send"></i> テスト送信
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- V5 NEW: Battery Health Scorecard -->
+                <div class="glass-panel scorecard-panel">
+                    <div class="scorecard-header">
+                        <h4><i data-lucide="star" class="text-emerald"></i> 充電習慣スコアカード</h4>
+                        <span class="badge badge-emerald new-badge-inline">V5 NEW</span>
+                    </div>
+                    <div class="scorecard-body">
+                        <div class="score-circle-container">
+                            <svg class="score-svg" viewBox="0 0 120 120">
+                                <circle class="score-bg" cx="60" cy="60" r="50" fill="none" stroke-width="10"/>
+                                <circle class="score-ring" id="score-ring" cx="60" cy="60" r="50" fill="none" stroke-width="10"
+                                    stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round"/>
+                            </svg>
+                            <div class="score-center">
+                                <span class="score-number" id="score-number">--</span>
+                                <span class="score-label">pt</span>
+                            </div>
+                        </div>
+                        <div class="score-rank" id="score-rank">
+                            <span class="rank-icon">⚡</span>
+                            <span class="rank-name" id="rank-name">スコア計算中...</span>
+                        </div>
+                        <div class="score-advice" id="score-advice">
+                            充電パターンを分析してスコアを算出します。
+                        </div>
+                        <button class="btn btn-sm btn-purple w-full" id="btn-calc-score">
+                            <i data-lucide="refresh-cw"></i> スコアを計算する
+                        </button>
+                    </div>
+                    <!-- Mini Score History -->
+                    <div class="score-history">
+                        <h6><i data-lucide="trending-up"></i> 週次スコア推移</h6>
+                        <div class="mini-chart-container">
+                            <canvas id="score-history-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             TAB 2: PREDICT & ECO
+             ========================================== -->
+        <div id="tab-predict" class="tab-content">
+            <div class="section-header text-center">
+                <span class="section-tag">Predictive Simulation</span>
+                <h3 class="section-title">バッテリー消費予測＆省エネ</h3>
+                <p class="section-desc">予定や環境から1日の消費グラフをシミュレート。省エネ対策で電池寿命がどれだけ伸びるか確認できます。</p>
+            </div>
+            <div class="predict-grid">
+                <div class="predict-controls-wrapper">
+                    <!-- Current Profile Banner -->
+                    <div class="profile-active-banner" id="predict-profile-banner">
+                        <i data-lucide="zap"></i>
+                        <span>外出プロファイル: <strong id="predict-profile-name">通勤</strong> が適用されています</span>
+                        <button class="btn btn-xs btn-outline" onclick="document.getElementById('tab-profile-link').click()">変更</button>
+                    </div>
+
+                    <!-- Parameters -->
+                    <div class="glass-panel predict-controls" style="margin-bottom:1.5rem;">
+                        <h4><i data-lucide="settings-2"></i> シミュレーション条件</h4>
+                        <div class="param-group">
+                            <label class="param-label"><i data-lucide="calendar"></i> 翌日の予定</label>
+                            <select id="sim-schedule" class="custom-select">
+                                <option value="office">オフィスワーク (画面操作少、適度な利用)</option>
+                                <option value="outing" selected>終日お出かけ (連絡、地図、写真、決済)</option>
+                                <option value="travel">旅行 (GPSナビ多用、カメラ撮影)</option>
+                                <option value="stay">自宅待機 (使用少、適宜充電可能)</option>
+                            </select>
+                        </div>
+                        <div class="param-group">
+                            <label class="param-label"><i data-lucide="thermometer"></i> 天気と気温</label>
+                            <select id="sim-weather" class="custom-select">
+                                <option value="normal" selected>晴れ / 適温 (20℃) — 通常消費</option>
+                                <option value="hot">猛暑 (38℃) — スマホ発熱 +15%</option>
+                                <option value="cold">極寒 (-5℃) — 電池反応低下 +30%</option>
+                            </select>
+                        </div>
+                        <div class="param-group">
+                            <div class="param-label-row">
+                                <label class="param-label"><i data-lucide="heart-pulse"></i> バッテリー最大容量</label>
+                                <span id="health-value-text" class="text-purple font-bold">90%</span>
+                            </div>
+                            <input type="range" id="sim-health" min="70" max="100" value="90" class="custom-slider">
+                        </div>
+                    </div>
+
+                    <!-- Eco -->
+                    <div class="glass-panel eco-panel">
+                        <h4><i data-lucide="leaf" class="text-emerald"></i> 省エネ対策アドバイザー</h4>
+                        <p class="panel-intro-text">チェックを入れると右側のグラフに即座に反映され、駆動時間が延長されます。</p>
+                        <div class="eco-options-list">
+                            <label class="eco-option-row" for="eco-brightness">
+                                <input type="checkbox" id="eco-brightness" class="eco-checkbox">
+                                <span class="custom-eco-check"></span>
+                                <div class="eco-details">
+                                    <span class="eco-title">画面の明るさを下げる</span>
+                                    <span class="eco-effect text-emerald">消費電力 -15%</span>
+                                </div>
+                            </label>
+                            <label class="eco-option-row" for="eco-bgapp">
+                                <input type="checkbox" id="eco-bgapp" class="eco-checkbox">
+                                <span class="custom-eco-check"></span>
+                                <div class="eco-details">
+                                    <span class="eco-title">アプリのバックグラウンド更新停止</span>
+                                    <span class="eco-effect text-emerald">消費電力 -10%</span>
+                                </div>
+                            </label>
+                            <label class="eco-option-row" for="eco-gps">
+                                <input type="checkbox" id="eco-gps" class="eco-checkbox">
+                                <span class="custom-eco-check"></span>
+                                <div class="eco-details">
+                                    <span class="eco-title">必要な時だけ位置情報をONにする</span>
+                                    <span class="eco-effect text-emerald">消費電力 -20%</span>
+                                </div>
+                            </label>
+                            <label class="eco-option-row" for="eco-darkmode">
+                                <input type="checkbox" id="eco-darkmode" class="eco-checkbox">
+                                <span class="custom-eco-check"></span>
+                                <div class="eco-details">
+                                    <span class="eco-title">ダークモードを常時適用する</span>
+                                    <span class="eco-effect text-emerald">消費電力 -8%</span>
+                                </div>
+                            </label>
+                            <label class="eco-option-row" for="eco-wifi">
+                                <input type="checkbox" id="eco-wifi" class="eco-checkbox">
+                                <span class="custom-eco-check"></span>
+                                <div class="eco-details">
+                                    <span class="eco-title">Wi-Fiに繋ぐ（LTE不使用）</span>
+                                    <span class="eco-effect text-emerald">消費電力 -12%</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graph -->
+                <div class="glass-panel predict-graph-panel">
+                    <div class="graph-header">
+                        <h4><i data-lucide="bar-chart-3"></i> 1日の残量推移予測 (09:00〜21:00)</h4>
+                        <span class="badge badge-purple">ネオンプロット</span>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="consumption-chart"></canvas>
+                    </div>
+                    <div class="graph-legend">
+                        <span class="legend-item"><span class="legend-line line-safe"></span> 安全 (30%以上)</span>
+                        <span class="legend-item"><span class="legend-line line-warning"></span> 警戒 (15%〜30%)</span>
+                        <span class="legend-item"><span class="legend-line line-danger"></span> 危険 (15%以下)</span>
+                    </div>
+                    <div class="prediction-result-box" id="prediction-result" style="margin-top:1.5rem;">
+                        <div class="result-icon-wrapper">
+                            <i data-lucide="info" id="result-icon"></i>
+                        </div>
+                        <div class="result-text">
+                            <h5 id="result-title">シミュレーションを実行してください</h5>
+                            <p id="result-desc">左側のパラメーターを設定後、グラフが自動更新されます。</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary w-full" id="run-sim-btn" style="margin-top:1.5rem;">
+                        <i data-lucide="play-circle"></i> シミュレーション実行
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             TAB 3: TIMELINE & COST
+             ========================================== -->
+        <div id="tab-timeline" class="tab-content">
+            <div class="section-header text-center">
+                <span class="section-tag">Smart Schedule</span>
+                <h3 class="section-title">充電スケジュール＆コスト計算</h3>
+                <p class="section-desc">翌日の行動から最適な充電タイミングを提案し、バッテリー劣化による生涯コストを計算します。</p>
+            </div>
+            <div class="timeline-cost-grid">
+                <div class="glass-panel timeline-panel">
+                    <h4><i data-lucide="clock-4"></i> 今夜の充電スケジュール提案</h4>
+                    <div class="timeline-inputs">
+                        <div class="param-group">
+                            <label class="param-label"><i data-lucide="map-pin"></i> 出発予定時刻</label>
+                            <input type="time" id="tl-depart-time" value="08:00" class="custom-input">
+                        </div>
+                        <div class="param-group">
+                            <label class="param-label"><i data-lucide="home"></i> 帰宅予定時刻</label>
+                            <input type="time" id="tl-return-time" value="21:00" class="custom-input">
+                        </div>
+                        <div class="param-group">
+                            <label class="param-label"><i data-lucide="battery-charging"></i> 現在のバッテリー残量</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="tl-current-battery" value="45" min="0" max="100" class="custom-input">
+                                <span class="unit">%</span>
+                            </div>
+                        </div>
+                        <div class="param-group">
+                            <label class="param-label"><i data-lucide="calendar"></i> 明日の予定</label>
+                            <select id="tl-schedule" class="custom-select">
+                                <option value="office">オフィスワーク</option>
+                                <option value="outing" selected>お出かけ</option>
+                                <option value="travel">旅行</option>
+                                <option value="stay">自宅待機</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary w-full" id="btn-gen-schedule">
+                        <i data-lucide="calendar-plus"></i> スケジュールを生成する
+                    </button>
+                    <div id="timeline-output" class="timeline-output" style="margin-top:1.5rem;">
+                        <div class="timeline-empty">
+                            <i data-lucide="calendar-clock"></i>
+                            <p>「スケジュールを生成する」ボタンで最適な充電計画を提案します。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel cost-panel">
+                    <h4><i data-lucide="piggy-bank" class="text-emerald"></i> バッテリー劣化コスト計算</h4>
+                    <div class="cost-inputs">
+                        <div class="param-group">
+                            <div class="param-label-row">
+                                <label class="param-label"><i data-lucide="smartphone"></i> スマホ本体価格</label>
+                                <span id="cost-phone-val" class="text-purple font-bold">¥120,000</span>
+                            </div>
+                            <input type="range" id="cost-phone" min="30000" max="200000" value="120000" step="5000" class="custom-slider">
+                        </div>
+                        <div class="param-group">
+                            <div class="param-label-row">
+                                <label class="param-label"><i data-lucide="repeat"></i> 1日の充電回数</label>
+                                <span id="cost-cycles-val" class="text-purple font-bold">1.5回</span>
+                            </div>
+                            <input type="range" id="cost-cycles" min="0.5" max="4" value="1.5" step="0.5" class="custom-slider">
+                        </div>
+                        <div class="param-group">
+                            <div class="param-label-row">
+                                <label class="param-label"><i data-lucide="heart-pulse"></i> 現在のバッテリー健康度</label>
+                                <span id="cost-health-val" class="text-purple font-bold">90%</span>
+                            </div>
+                            <input type="range" id="cost-health" min="70" max="100" value="90" class="custom-slider">
+                        </div>
+                    </div>
+                    <div class="cost-result-cards" id="cost-result-cards">
+                        <div class="cost-card">
+                            <i data-lucide="calendar"></i>
+                            <span class="cost-label">バッテリー寿命</span>
+                            <span class="cost-value" id="cost-life">-- 年</span>
+                        </div>
+                        <div class="cost-card">
+                            <i data-lucide="yen-sign"></i>
+                            <span class="cost-label">年間バッテリーコスト</span>
+                            <span class="cost-value" id="cost-annual">-- 円</span>
+                        </div>
+                        <div class="cost-card highlight">
+                            <i data-lucide="piggy-bank"></i>
+                            <span class="cost-label">省エネで節約できる額</span>
+                            <span class="cost-value" id="cost-save">-- 円</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary w-full" id="btn-calc-cost" style="margin-top:1.5rem;">
+                        <i data-lucide="calculator"></i> コストを計算する
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             TAB 4: CHECKLIST & DIAGNOSIS
+             ========================================== -->
+        <div id="tab-checklist" class="tab-content">
+            <div class="section-header text-center">
+                <span class="section-tag">Pre-Outing Checklist</span>
+                <h3 class="section-title">外出前チェックリスト＆安全診断</h3>
+                <p class="section-desc">プロファイルに合わせたチェックリストで準備完了の確認と、5問の診断でリスクを評価します。</p>
+            </div>
+
+            <!-- Profile Quick Select for Checklist -->
+            <div class="checklist-profile-selector" id="checklist-profile-selector">
+                <span><i data-lucide="layers"></i> プロファイルで絞り込み:</span>
+                <div class="profile-filter-btns">
+                    <button class="pfbtn active" data-pfprofile="all">すべて</button>
+                    <button class="pfbtn" data-pfprofile="commute">🏢 通勤</button>
+                    <button class="pfbtn" data-pfprofile="outing">🛍️ お出かけ</button>
+                    <button class="pfbtn" data-pfprofile="travel">✈️ 旅行</button>
+                    <button class="pfbtn" data-pfprofile="date">💝 デート</button>
+                </div>
+            </div>
+
+            <div class="checklist-grid">
+                <!-- Checklist -->
+                <div class="glass-panel checklist-panel">
+                    <div class="checklist-header-row">
+                        <h4><i data-lucide="check-square"></i> チェックリスト</h4>
+                        <div class="progress-badge">
+                            <span id="check-count">0</span>/<span id="check-total">0</span> 完了
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="checklist-progress-bar"></div>
+                    </div>
+                    <ul class="checklist" id="checklist">
+                        <li class="check-item" data-profiles="all,commute,outing,travel,date" data-id="charge-full">
+                            <label>
+                                <input type="checkbox" class="check-input">
+                                <span class="check-custom"></span>
+                                <span class="check-text">スマホを100%まで充電した</span>
+                            </label>
+                            <span class="check-tag">必須</span>
+                        </li>
+                        <li class="check-item" data-profiles="all,commute,outing,travel,date" data-id="charger-plug">
+                            <label>
+                                <input type="checkbox" class="check-input">
+                                <span class="check-custom"></span>
+                                <span class="check-text">充電ケーブル・アダプターを持った</span>
+                            </label>
+                            <span class="check-tag">推奨</span>
+                        </li>
+                        <li class="check-item" data-profiles="outing,travel,date" data-id="mobile-battery">
+                            <label>
+                                <input type="checkbox" class="check-input">
+                                <span class="check-custom"></span>
+                                <span class="check-text">モバイルバッテリーを持った</span>
+                            </label>
+                            <span class="check-tag">推奨</span>
+                        </li>
+                        <li class="check-item" data-profiles="all,commute,outing,travel,date" data-id="battery-check">
+                            <label>
+                                <input type="checkbox" class="check-input">
+                                <span class="check-custom"></span>
+                                <span class="check-text">出発前にバッテリー残量を確認した</span>
+                            </label>
+                            <span class="check-tag">必須</span>
+                        </li>
+                        <li class="check-item" data-profiles="travel" data-id="spare-charger">
+                            <label>
+                                <input type="checkbox" class="check-input">
+                                <span class="check-custom"></span>
+                                <span class="check-text">予備の充電器またはモバイルバッテリーを旅行バッグに入れた</span>
+                            </label>
+                            <span class="check-tag">旅行必須</span>
+                        </li>
+                        <li class="check-item" data-profiles="all,commute,outing,travel,date" data-id="rescue-map">
+                            <label>
+                                <input type="checkbox" class="check-input">
+                                <span class="check-custom"></span>
+                                <span class="check-text">充電スポット（レスキューマップ）を確認した</span>
+                            </label>
+                            <span class="check-tag">安全確認</span>
+                        </li>
+                        <li class="check-item" data-profiles="outing,travel,date" data-id="eco-mode">
+                            <label>
+                                <input type="checkbox" class="check-input">
+                                <span class="check-custom"></span>
+                                <span class="check-text">省エネモード（画面輝度・GPS）の設定を確認した</span>
+                            </label>
+                            <span class="check-tag">省エネ</span>
+                        </li>
+                        <li class="check-item" data-profiles="travel" data-id="cloud-backup">
+                            <label>
+                                <input type="checkbox" class="check-input">
+                                <span class="check-custom"></span>
+                                <span class="check-text">大切なデータをクラウドバックアップした</span>
+                            </label>
+                            <span class="check-tag">旅行推奨</span>
+                        </li>
+                    </ul>
+                    <div class="checklist-footer">
+                        <button class="btn btn-sm btn-outline" id="btn-reset-checklist">
+                            <i data-lucide="refresh-cw"></i> リセット
+                        </button>
+                        <button class="btn btn-sm btn-emerald" id="btn-complete-check">
+                            <i data-lucide="check-circle"></i> 完了して出発！
+                        </button>
+                    </div>
+                    <div class="complete-message" id="complete-message" style="display:none;">
+                        <i data-lucide="party-popper"></i>
+                        <span>準備万端！安心してお出かけください！🎉</span>
+                    </div>
+                </div>
+
+                <!-- Safety Diagnosis Wizard -->
+                <div class="glass-panel diagnosis-panel">
+                    <h4><i data-lucide="shield-check"></i> 安全診断ウィザード</h4>
+                    <p class="panel-intro-text">5問に答えて、電池切れリスクをチェックしましょう。</p>
+                    <div id="diagnosis-quiz">
+                        <div class="quiz-progress">
+                            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+                        </div>
+                        <div class="quiz-step" id="quiz-step">
+                            <p class="quiz-question" id="quiz-question">診断スタートボタンを押してください</p>
+                            <div class="quiz-options" id="quiz-options"></div>
+                        </div>
+                        <div class="quiz-result" id="quiz-result" style="display:none;">
+                            <div class="result-score-circle">
+                                <span id="quiz-score-text">--</span>
+                            </div>
+                            <h5 id="quiz-result-title"></h5>
+                            <p id="quiz-result-desc"></p>
+                        </div>
+                        <button class="btn btn-primary w-full" id="btn-start-quiz" style="margin-top:1.5rem;">
+                            <i data-lucide="play-circle"></i> 診断スタート
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             TAB 5: MAP
+             ========================================== -->
+        <div id="tab-map" class="tab-content">
+            <div class="section-header text-center">
+                <span class="section-tag">Rescue Map</span>
+                <h3 class="section-title">充電レスキューナビマップ</h3>
+                <p class="section-desc">近くの充電スポットを確認し、経路をシミュレーションします。</p>
+            </div>
+            <div class="map-grid">
+                <!-- Map Canvas -->
+                <div class="glass-panel map-canvas-panel">
+                    <canvas id="map-canvas"></canvas>
+                    <div class="map-legend">
+                        <span class="map-legend-item"><span class="dot dot-you"></span> あなたの位置</span>
+                        <span class="map-legend-item"><span class="dot dot-cafe"></span> カフェ</span>
+                        <span class="map-legend-item"><span class="dot dot-convenience"></span> コンビニ</span>
+                        <span class="map-legend-item"><span class="dot dot-mall"></span> モール</span>
+                        <span class="map-legend-item"><span class="dot dot-station"></span> 駅</span>
+                    </div>
+                </div>
+
+                <!-- Spot List -->
+                <div class="glass-panel map-spot-list-panel">
+                    <h4><i data-lucide="list"></i> 充電スポット一覧</h4>
+                    <div id="spot-list" class="spot-list"></div>
+                    <div class="route-info-panel" id="route-info-panel" style="display:none;">
+                        <h5><i data-lucide="navigation-2"></i> ルート情報</h5>
+                        <div class="route-stats">
+                            <div class="route-stat"><span class="stat-label">目的地</span><span class="stat-val" id="route-dest">--</span></div>
+                            <div class="route-stat"><span class="stat-label">距離</span><span class="stat-val" id="route-dist">--</span></div>
+                            <div class="route-stat"><span class="stat-label">徒歩時間</span><span class="stat-val" id="route-time">--</span></div>
+                            <div class="route-stat"><span class="stat-label">到着時消費</span><span class="stat-val" id="route-consume">--%</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             TAB 6: JOURNAL (V5 NEW)
+             ========================================== -->
+        <div id="tab-journal" class="tab-content">
+            <div class="section-header text-center">
+                <span class="section-tag v5-new-tag">V5 NEW FEATURE</span>
+                <h3 class="section-title">充電ジャーナル <span class="title-badge-new">NEW</span></h3>
+                <p class="section-desc">
+                    あなたの充電履歴を記録・可視化し、最適なリマインダー時刻を自動提案します。<br>
+                    データはブラウザのローカルストレージに安全に保存されます。
+                </p>
+            </div>
+
+            <div class="journal-grid">
+                <!-- Journal Entry Panel -->
+                <div class="glass-panel journal-entry-panel">
+                    <h4><i data-lucide="edit-3" class="text-purple"></i> 今日の充電を記録</h4>
+                    <div class="journal-form">
+                        <div class="param-group">
+                            <label class="param-label"><i data-lucide="calendar"></i> 記録日</label>
+                            <input type="date" id="journal-date" class="custom-input">
+                        </div>
+                        <div class="param-group">
+                            <label class="param-label"><i data-lucide="battery"></i> 朝の残量 (%)</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="journal-morning" min="0" max="100" value="85" class="custom-input">
+                                <span class="unit">%</span>
+                            </div>
+                        </div>
+                        <div class="param-group">
+                            <label class="param-label"><i data-lucide="battery-low"></i> 夜の残量 (%)</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="journal-evening" min="0" max="100" value="23" class="custom-input">
+                                <span class="unit">%</span>
+                            </div>
+                        </div>
+                        <div class="param-group">
+                            <label class="param-label"><i data-lucide="repeat"></i> 充電回数</label>
+                            <select id="journal-charges" class="custom-select">
+                                <option value="0">0回（充電なし）</option>
+                                <option value="1" selected>1回</option>
+                                <option value="2">2回</option>
+                                <option value="3">3回以上</option>
+                            </select>
+                        </div>
+                        <div class="param-group">
+                            <label class="param-label"><i data-lucide="map-pin"></i> 今日の外出プロファイル</label>
+                            <select id="journal-profile" class="custom-select">
+                                <option value="commute">🏢 通勤</option>
+                                <option value="outing">🛍️ お出かけ</option>
+                                <option value="travel">✈️ 旅行</option>
+                                <option value="date">💝 デート</option>
+                                <option value="stay">🏠 自宅</option>
+                            </select>
+                        </div>
+                        <div class="param-group">
+                            <label class="param-label"><i data-lucide="message-square"></i> メモ</label>
+                            <textarea id="journal-memo" class="custom-textarea" placeholder="今日の充電に関するメモ（任意）"></textarea>
+                        </div>
+                        <button class="btn btn-purple w-full" id="btn-journal-save">
+                            <i data-lucide="save"></i> 記録を保存する
+                        </button>
+                    </div>
+
+                    <!-- Smart Suggestion -->
+                    <div class="smart-suggestion-box" id="smart-suggestion" style="margin-top:1.5rem; display:none;">
+                        <div class="suggestion-header">
+                            <i data-lucide="brain" class="text-purple"></i>
+                            <h6>AIリマインダー提案</h6>
+                            <span class="badge badge-purple">自動学習</span>
+                        </div>
+                        <p id="suggestion-text">データを分析中...</p>
+                    </div>
+                </div>
+
+                <!-- Journal Chart + History -->
+                <div class="journal-right-col">
+                    <!-- Weekly Chart -->
+                    <div class="glass-panel journal-chart-panel">
+                        <div class="chart-header-row">
+                            <h4><i data-lucide="bar-chart-2" class="text-purple"></i> 週次バッテリー推移</h4>
+                            <div class="chart-view-switch">
+                                <button class="cvs-btn active" data-view="week">週次</button>
+                                <button class="cvs-btn" data-view="month">月次</button>
+                            </div>
+                        </div>
+                        <div class="canvas-container journal-canvas-container">
+                            <canvas id="journal-chart"></canvas>
+                        </div>
+                        <div class="journal-stats-row">
+                            <div class="jstat">
+                                <span class="jstat-label">平均朝残量</span>
+                                <span class="jstat-val text-emerald" id="jstat-morning">--%</span>
+                            </div>
+                            <div class="jstat">
+                                <span class="jstat-label">平均夜残量</span>
+                                <span class="jstat-val text-purple" id="jstat-evening">--%</span>
+                            </div>
+                            <div class="jstat">
+                                <span class="jstat-label">平均消費量</span>
+                                <span class="jstat-val text-orange" id="jstat-consume">--%</span>
+                            </div>
+                            <div class="jstat">
+                                <span class="jstat-label">記録日数</span>
+                                <span class="jstat-val text-blue" id="jstat-days">--日</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Journal Log -->
+                    <div class="glass-panel journal-log-panel">
+                        <div class="log-header-row">
+                            <h4><i data-lucide="scroll" class="text-purple"></i> 充電記録ログ</h4>
+                            <button class="btn btn-xs btn-danger-outline" id="btn-clear-journal">
+                                <i data-lucide="trash-2"></i> 全削除
+                            </button>
+                        </div>
+                        <div id="journal-log" class="journal-log">
+                            <div class="journal-empty">
+                                <i data-lucide="book-open"></i>
+                                <p>まだ記録がありません。<br>左のフォームから記録を追加してください。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Outing Profile Manager -->
+            <div class="section-header text-center" style="margin-top:4rem;">
+                <span class="section-tag v5-new-tag">V5 NEW FEATURE</span>
+                <h3 class="section-title">外出プロファイル管理 <span class="title-badge-new">NEW</span></h3>
+                <p class="section-desc">外出シーンごとのプロファイルを管理し、ワンタップで各タブの設定を切り替えます。</p>
+            </div>
+            <div class="profiles-grid" id="profiles-grid">
+                <!-- Profile cards injected by JS -->
+            </div>
+            <div class="glass-panel profile-editor-panel" id="profile-editor-panel" style="display:none;">
+                <h4 id="profile-editor-title"><i data-lucide="edit"></i> プロファイル編集</h4>
+                <div class="profile-edit-form">
+                    <div class="param-group">
+                        <label class="param-label">プロファイル名</label>
+                        <input type="text" id="pe-name" class="custom-input" placeholder="例: 通勤">
+                    </div>
+                    <div class="param-group">
+                        <label class="param-label">アイコン（絵文字）</label>
+                        <input type="text" id="pe-icon" class="custom-input" placeholder="例: 🏢" maxlength="2">
+                    </div>
+                    <div class="param-group">
+                        <label class="param-label">推定消費量 (%/日)</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="pe-consume" min="10" max="150" class="custom-input" placeholder="60">
+                            <span class="unit">%</span>
+                        </div>
+                    </div>
+                    <div class="param-group">
+                        <label class="param-label">必要な出発時充電量 (%)</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="pe-required" min="50" max="100" class="custom-input" placeholder="80">
+                            <span class="unit">%</span>
+                        </div>
+                    </div>
+                    <div class="param-group">
+                        <label class="param-label">カラー</label>
+                        <div class="color-picker-row">
+                            <button class="color-pick" data-color="purple" style="background:#8B5CF6;"></button>
+                            <button class="color-pick" data-color="emerald" style="background:#10B981;"></button>
+                            <button class="color-pick" data-color="blue" style="background:#38BDF8;"></button>
+                            <button class="color-pick" data-color="orange" style="background:#FB923C;"></button>
+                            <button class="color-pick" data-color="red" style="background:#EF4444;"></button>
+                        </div>
+                    </div>
+                    <div class="param-group">
+                        <label class="param-label">メモ</label>
+                        <textarea id="pe-memo" class="custom-textarea" placeholder="このプロファイルの説明（任意）"></textarea>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-outline" id="btn-profile-cancel"><i data-lucide="x"></i> キャンセル</button>
+                    <button class="btn btn-purple" id="btn-profile-save"><i data-lucide="save"></i> 保存する</button>
+                </div>
+            </div>
+            <div class="text-center" style="margin-top:1.5rem;">
+                <button class="btn btn-outline" id="btn-add-profile">
+                    <i data-lucide="plus-circle"></i> 新しいプロファイルを追加
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="app-footer">
+        <div class="container">
+            <p>AnshinCharge V5 &copy; 2025 — VPC理論に基づき設計された充電アシスタント</p>
+            <p class="footer-sub">データはブラウザのLocalStorageに保存されます。外部サーバーへの送信は一切行いません。</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
